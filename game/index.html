@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost Identical — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>ALMOST<br>IDENTICAL</h1>
+      <p id="level-name">Harbor Dawn</p>
+    </div>
+    <div id="left-counter" aria-live="polite"><span id="left-count">8</span><small>LEFT<br>TO FIND</small></div>
+    <div class="hud-stat"><label>SCORE</label><strong id="score">0</strong></div>
+    <div class="hud-stat"><label>STREAK</label><strong id="streak">×1</strong></div>
+    <div id="timer-wrap">
+      <div id="timer-label"><span id="timer-text">3:00</span><span id="timer-note">beat the dusk</span></div>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <button id="hint-button" type="button">HINT <span id="hint-count">3</span></button>
+    <button id="pause-button" type="button">❚❚</button>
+    <button id="levels-button" type="button">LEVELS</button>
+  </header>
+
+  <section id="stage">
+    <canvas id="board" width="1240" height="540"></canvas>
+    <div id="overlay"></div>
+  </section>
+
+  <footer id="help">
+    <span><b>Click</b> either picture to mark a difference</span>
+    <span><b>Twin Lens</b> follows your mouse — the ring mirrors on the twin</span>
+    <span><b>Arrows + Enter</b> keyboard hunt</span>
+    <span><b>H</b> hint · <b>P</b> pause · wrong click <b>−5s</b></span>
+  </footer>
+</main>
+<!-- one classic script per job, loaded in dependency order so the game
+     also runs straight from a file:// open with no server and no network -->
+<script src="src/scene-primitives.js"></script>
+<script src="src/scenes-harbor.js"></script>
+<script src="src/scenes-market.js"></script>
+<script src="src/scenes-greenhouse.js"></script>
+<script src="src/scenes-rooftops.js"></script>
+<script src="src/differences.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/game-state.js"></script>
+<script src="src/render-panel.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

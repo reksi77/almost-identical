@@ -1,0 +1,86 @@
+/* Almost Identical — warm storybook frame around two painted panels. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #3b2b52 0%, #221736 55%, #150e26 100%);
+  color: #fff6e8;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+}
+#app { width: 1264px; max-width: 99vw; margin: 0 auto; padding: 10px 12px 8px; }
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(180deg, #34244f, #271a40);
+  border: 3px solid #f2b64f; border-radius: 18px;
+  padding: 8px 18px; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.brand h1 { font-size: 27px; line-height: .95; letter-spacing: 2px; color: #ffd97a; text-shadow: 2px 2px 0 #7a3b2e; }
+.brand p { font-size: 15px; font-weight: 700; color: #bfe3ff; letter-spacing: 1px; margin-top: 3px; }
+#left-counter {
+  display: flex; align-items: center; gap: 8px;
+  background: #e8452c; border: 3px solid #fff6e8; border-radius: 16px;
+  padding: 2px 16px 2px 12px; box-shadow: 0 4px 0 #8f2413;
+}
+#left-count { font-size: 56px; font-weight: 900; line-height: 1; color: #fff; }
+#left-counter small { font-size: 14px; font-weight: 900; line-height: 1.1; letter-spacing: 1px; }
+.hud-stat label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #cbb8ff; }
+.hud-stat strong { font-size: 34px; line-height: 1; color: #fff6e8; }
+#streak { color: #ffb03a; }
+#timer-wrap { flex: 1; min-width: 190px; }
+#timer-label { display: flex; justify-content: space-between; align-items: baseline; }
+#timer-text { font-size: 36px; font-weight: 900; line-height: 1; }
+#timer-note { font-size: 13px; font-style: italic; color: #cbb8ff; }
+#timer-bar { height: 16px; margin-top: 5px; background: #150e26; border: 2px solid #f2b64f; border-radius: 999px; overflow: hidden; }
+#timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #57d977, #ffd97a); border-radius: 999px; transition: width .25s linear; }
+#timer-fill.danger { background: linear-gradient(90deg, #e8452c, #ffb03a); }
+button {
+  font: inherit; font-weight: 900; letter-spacing: 1px; cursor: pointer;
+  color: #2a1a3e; background: linear-gradient(180deg, #ffd97a, #f2b64f);
+  border: 3px solid #fff6e8; border-radius: 14px; padding: 12px 16px; font-size: 17px;
+  box-shadow: 0 4px 0 #8a5a17;
+}
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a5a17; }
+button:disabled { filter: grayscale(.8); opacity: .55; cursor: default; }
+#hint-count { background: #e8452c; color: #fff; border-radius: 999px; padding: 1px 9px; margin-left: 4px; }
+
+/* ---------- stage ---------- */
+#stage { position: relative; margin-top: 10px; }
+#board {
+  display: block; width: 1240px; max-width: 100%; height: auto;
+  background: #1c1233; border: 3px solid #f2b64f; border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5); cursor: crosshair;
+}
+#overlay { position: absolute; inset: 0; display: none; }
+#overlay.shown { display: block; }
+.overlay-panel {
+  position: absolute; inset: 0; border-radius: 18px;
+  background: rgba(21, 14, 38, .88);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  text-align: center; padding: 24px;
+}
+.overlay-panel h2 { font-size: 52px; letter-spacing: 2px; color: #ffd97a; text-shadow: 3px 3px 0 #7a3b2e; }
+.overlay-panel p { font-size: 19px; color: #e8dcff; max-width: 760px; line-height: 1.45; }
+.stars { font-size: 74px; letter-spacing: 10px; color: #ffd97a; text-shadow: 0 0 22px rgba(255,176,58,.8); }
+.stars .dim { color: #55456e; text-shadow: none; }
+
+/* level select cards */
+.level-grid { display: flex; gap: 16px; }
+.level-card {
+  background: linear-gradient(180deg, #34244f, #241739);
+  border: 3px solid #8a6fd6; border-radius: 16px; padding: 10px; width: 272px;
+  color: #fff6e8; text-align: left; box-shadow: 0 6px 0 rgba(0,0,0,.4);
+}
+.level-card:hover { border-color: #ffd97a; transform: translateY(-3px); }
+.level-card canvas { width: 100%; height: auto; border-radius: 10px; display: block; }
+.level-card h3 { font-size: 21px; margin: 9px 2px 2px; color: #ffd97a; }
+.level-card p { font-size: 14px; color: #d9ccff; line-height: 1.35; }
+.level-card .meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 14px; font-weight: 900; }
+.level-card .diff { color: #ff9d7a; letter-spacing: 2px; }
+
+/* ---------- footer help ---------- */
+#help {
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 9px; font-size: 15px; color: #cbb8ff;
+}
+#help b { color: #ffd97a; }
